@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.custom-marker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+}
+.custom-facility-icon {
+  border: none;
+  background: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.custom-facility-icon:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s;
+}

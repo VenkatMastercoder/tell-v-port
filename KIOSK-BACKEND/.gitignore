@@ -1,0 +1,10 @@
+node_modules
+.env
+
+# Sentry Config File
+.sentryclirc
+
+# Sentry Config File
+.sentryclirc
+
+.DS_Store

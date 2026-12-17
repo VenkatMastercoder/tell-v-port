@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Map {
+  map_id        String @unique @default(uuid())
+  map_type      MapTypes @unique
+  map_full_json Json
+  map_full_kisok_json Json?
+}
+
+model Platform {
+  platform_id                   String @unique @default(uuid())
+  type                          CategoryTypes
+  platform_name                 String
+  platform_lastest_train_name   String
+  platform_lastest_train_number String
+  platform_location_description String
+  platform_location_latitude    String
+  platform_location_longitude   String
+  train_from                    String
+  train_to                      String
+  next_train                    String
+  arrival_time                  String
+  departure_time                String
+}
+
+model EmergencyCategory {
+  id          String            @id @default(uuid())
+  name        String            @unique
+  type        CategoryTypes
+  description String
+  icon        String
+  emergencies EmergencyDetail[] @relation("CategoryToDetails")
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model EmergencyDetail {
+  id                   String @id @default(uuid())
+  name                 String
+  location_description String
+  location_corianates String
+  contact             String?
+  availability        String
+  categoryId          String
+  category            EmergencyCategory @relation("CategoryToDetails", fields: [categoryId], references: [id])
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+}
+
+model AmenityCategory {
+  id          String          @id @default(uuid())
+  name        String          @unique
+  description String
+  icon        String
+  type        AmenityCategoryType
+  amenities   AmenityDetail[] @relation("CategoryToAmenities")
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model AmenityDetail {
+  id                   String          @id @default(uuid())
+  name                 String
+  location_description String
+  location_corianates  String
+  description          String?
+  availability         String
+  contact              String?
+  categoryId           String
+  category             AmenityCategory @relation("CategoryToAmenities", fields: [categoryId], references: [id])
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+}
+
+enum AmenityCategoryType {
+  CLOAK_ROOM
+  COUNTER
+  RESTROOM
+  FOOD_COURT
+  PARKING
+  STATION_EXIT
+}
+
+enum CategoryTypes {
+  Platform
+  Emergency
+  Amenity
+}
+
+enum MapTypes {
+  MAP2D
+  MAP3D
+}

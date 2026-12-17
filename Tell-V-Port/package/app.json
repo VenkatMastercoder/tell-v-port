@@ -1,0 +1,76 @@
+{
+  "expo": {
+    "name": "Tell-V-Port",
+    "slug": "tell-v-port",
+    "version": "0.2.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#ffffff",
+      "image": "./assets/splash.png",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "buildNumber": "1.0.0",
+      "bundleIdentifier": "com.sm.commerce",
+      "supportsTablet": true,
+      "splash": {
+        "backgroundColor": "#70747D",
+        "image": "./assets/splash.png",
+        "resizeMode": "cover"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "package": "com.sm.commerce",
+      "permissions": ["INTERNET"],
+      "versionCode": 3,
+      "config": {
+        "cleartext": {
+          "config": {
+            "trustAll": true
+          }
+        },
+        "usesCleartextTraffic": true
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c094e421-19da-47cc-8403-81e90a1b717a"
+      }
+    }
+  },
+  "web": {
+    "favicon": "./assets/favicon.png"
+  },
+  "extra": {
+    "eas": {
+      "projectId": "c094e421-19da-47cc-8403-81e90a1b717a"
+    }
+  },
+  "owner": "venkatesan004",
+  "plugins": [
+    [
+      "expo-build-properties",
+      {
+        "android": {
+          "config": {
+            "cleartext": {
+              "config": {
+                "trustAll": true
+              }
+            }
+          },
+          "permissions": ["INTERNET"],
+          "usesCleartextTraffic": true
+        }
+      }
+    ]
+  ],
+  "releaseChannel": "beta"
+}

@@ -1,0 +1,242 @@
+swagger: '2.0'
+info:
+  title: App MicroService APIs
+  version: 1.0.0
+  basePath: /v1/
+  contact:
+    email: venkatesangunaraj@gmail.com
+  servers:
+    - description: This is a Local server
+      url: http://localhost:8001/v1
+  x-logo:
+    altText: Custom Label
+    url: https://example.com/path-to-your-logo.png
+
+basePath: /v1
+
+paths:
+  /cms-auth/register:
+    post:
+      tags:
+        - Admin Auth
+      summary: Register a new CMS user
+      description: Register a new CMS user with role-based access.
+      parameters:
+        - in: body
+          name: body
+          description: User registration details
+          required: true
+          schema:
+            $ref: '#/definitions/CmsUser'
+      responses:
+        201:
+          description: User registered successfully
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: true
+              message:
+                type: string
+                example: OTP sent successfully
+              data: 
+                type: object
+                properties:
+                  otp_id:
+                    type: string
+                    example: clyi7957l00019x9era8lkdsi
+        404:
+          description: User not found
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              message:
+                type: string
+                example: User not found
+        400:
+          description: Bad request
+
+  /cms-auth/login:
+    post:
+      tags:
+        - Admin Auth
+      summary: Login a CMS user
+      description: Login a CMS user with email and password.
+      parameters:
+        - in: body
+          name: body
+          description: User login details
+          required: true
+          schema:
+            type: object
+            properties:
+              email:
+                type: string
+              password:
+                type: string
+      responses:
+        200:
+          description: User logged in successfully
+        400:
+          description: Bad request
+        404:
+          description: User not found
+
+  /cms-auth/verify-otp:
+    post:
+      tags:
+        - Admin Auth
+      summary: Verify OTP
+      description: Verify OTP sent to the user.
+      parameters:
+        - in: body
+          name: body
+          description: OTP verification details
+          required: true
+          schema:
+            type: object
+            properties:
+              otp_id:
+                type: string
+              otp:
+                type: string
+      responses:
+        200:
+          description: OTP verified successfully
+        400:
+          description: Invalid or expired OTP
+        404:
+          description: OTP or user not found
+
+  /cms-auth/refresh-token:
+    post:
+      tags:
+        - Admin Auth
+      summary: Refresh JWT Token
+      description: Refresh JWT token using the refresh token.
+      parameters:
+        - in: body
+          name: body
+          description: Refresh token details
+          required: true
+          schema:
+            type: object
+            properties:
+              refresh_token:
+                type: string
+      responses:
+        200:
+          description: Token refreshed successfully
+        400:
+          description: Bad request
+        401:
+          description: Invalid refresh token
+
+  /cms-auth/forgot-password:
+    post:
+      tags:
+        - Admin Auth
+      summary: Forgot password
+      description: Generate a reset password token and send it to the user's email.
+      parameters:
+        - in: body
+          name: body
+          description: User email for password reset
+          required: true
+          schema:
+            type: object
+            properties:
+              email:
+                type: string
+      responses:
+        200:
+          description: Reset password email sent
+        404:
+          description: User not found
+
+  /cms-auth/reset-password:
+    post:
+      tags:
+        - Admin Auth
+      summary: Reset password
+      description: Reset the user's password using the token.
+      parameters:
+        - in: body
+          name: body
+          description: New password details
+          required: true
+          schema:
+            type: object
+            properties:
+              token:
+                type: string
+              new_password:
+                type: string
+      responses:
+        200:
+          description: Password reset successfully
+        400:
+          description: Bad request
+        404:
+          description: Invalid token or user not found
+
+  /cms-auth/change-password:
+    post:
+      tags:
+        - Admin Auth
+      summary: Change password
+      description: Change the user's password.
+      parameters:
+        - in: body
+          name: body
+          description: Change password details
+          required: true
+          schema:
+            type: object
+            properties:
+              cms_user_id:
+                type: string
+              old_password:
+                type: string
+              new_password:
+                type: string
+      responses:
+        200:
+          description: Password changed successfully
+        400:
+          description: Bad request
+        401:
+          description: Incorrect old password
+
+securityDefinitions:
+  BearerAuth:
+    type: apiKey
+    name: Authorization
+    in: header
+security:
+  - BearerAuth: []
+
+tags:
+  - description: Endpoints related to Admin Authentication
+    name: Admin Auth
+
+schemes:
+  - 'http'
+
+definitions:
+  CmsUser:
+    type: object
+    properties:
+      name:
+        type: string
+      email:
+        type: string
+      password:
+        type: string
+      role:
+        type: string
+        enum: [SUPER_ADMIN, ADMIN, PRODUCT_ADMIN]
