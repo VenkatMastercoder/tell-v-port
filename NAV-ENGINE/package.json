@@ -1,0 +1,44 @@
+{
+  "name": "nav-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BLE + kiosk indoor navigation engine for railway stations: navigation graph, routing, RSSI models, kiosk-referenced calibration, graph-constrained particle filter, simulator and experiments.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./station": {
+      "import": "./data/station_demo.geojson",
+      "require": "./data/station_demo.geojson"
+    }
+  },
+  "files": ["dist", "data"],
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "station": "tsx experiments/make_station.ts",
+    "exp:localization": "tsx experiments/localization.ts",
+    "exp:calibration": "tsx experiments/calibration.ts",
+    "exp:handoff": "tsx experiments/handoff.ts",
+    "exp:routing": "tsx experiments/routing.ts",
+    "exp:placement": "tsx experiments/placement.ts",
+    "exp:latency": "tsx experiments/latency.ts",
+    "exp:field": "tsx experiments/field_eval.ts",
+    "exp:all": "npm run station && npm run exp:localization && npm run exp:calibration && npm run exp:handoff && npm run exp:routing && npm run exp:placement && npm run exp:latency",
+    "exp:demo": "tsx experiments/demo.ts",
+    "figures": "../.venv-docs/bin/python experiments/figures.py"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

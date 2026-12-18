@@ -5,6 +5,7 @@ import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigation/RootStackParamList';
 import Header from '../../layout/Header';
 import { COLORS, FONTS } from '../../constants/theme';
+import { API_URL } from '../../config';
 
 interface StationInfo {
   station_code: string;
@@ -96,7 +97,7 @@ const TrainInfo = ({ navigation }: TrainInfoScreenProps) => {
     setIsLoading(true);
     try {
       const response = await fetch(
-        `https://tell-v-port-production.up.railway.app/v1/app/train/train-schedule?train_number=${trainNumber}`
+        `${API_URL}/v1/app/train/train-schedule?train_number=${trainNumber}`
       );
       
       const data = await response.json();

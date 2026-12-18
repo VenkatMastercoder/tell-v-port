@@ -25,18 +25,20 @@ const pathTypes = [
   { value: "emergency_route", label: "Emergency Route" },
   { value: "foot_over_bridge", label: "Foot Over Bridge" },
   { value: "subway" , label: "Subway" },
-  { value: "accessible_route", label: "Accessible Route" }
+  { value: "accessible_route", label: "Accessible Route" },
+  { value: "staircase", label: "Staircase (changes level)" },
+  { value: "lift", label: "Lift (changes level)" },
+  { value: "escalator", label: "Escalator (changes level)" },
+  { value: "ramp", label: "Ramp (changes level)" }
 ];
+
+const VERTICAL = new Set(["staircase", "lift", "escalator", "ramp"]);
+const NOT_STEP_FREE = new Set(["staircase", "escalator", "service_path"]);
+const EMPTY = { pathType: "", startPoint: "", endPoint: "", isAccessible: true, description: "", level: "0", levelTo: "1" };
 
 const PathDialog = ({ open, onOpenChange, onSave, initialData, isEdit }) => {
   // State to manage form data with default values
-  const [formData, setFormData] = useState({
-    pathType: "",
-    startPoint: "",
-    endPoint: "",
-    isAccessible: false,
-    description: ""
-  });
+  const [formData, setFormData] = useState(EMPTY);
 
   // Update form when editing existing path
   useEffect(() => {
@@ -45,25 +47,24 @@ const PathDialog = ({ open, onOpenChange, onSave, initialData, isEdit }) => {
         pathType: initialData.pathType || "",
         startPoint: initialData.startPoint || "",
         endPoint: initialData.endPoint || "",
-        isAccessible: initialData.isAccessible || false,
-        description: initialData.description || ""
+        isAccessible: initialData.isAccessible ?? !NOT_STEP_FREE.has(initialData.pathType),
+        description: initialData.description || "",
+        level: String(initialData.level ?? 0),
+        levelTo: String(initialData.levelTo ?? 1)
       });
     } else {
       // Reset form for new paths
-      setFormData({
-        pathType: "",
-        startPoint: "",
-        endPoint: "",
-        isAccessible: false,
-        description: ""
-      });
+      setFormData(EMPTY);
     }
   }, [initialData, isEdit]);
 
   // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave(formData);
+    const out = { ...formData, level: Number(formData.level) || 0 };
+    if (VERTICAL.has(formData.pathType)) out.levelTo = Number(formData.levelTo);
+    else delete out.levelTo;
+    onSave(out);
   };
 
   return (
@@ -79,7 +80,7 @@ const PathDialog = ({ open, onOpenChange, onSave, initialData, isEdit }) => {
               <Label htmlFor="pathType">Path Type</Label>
               <Select
                 value={formData.pathType}
-                onValueChange={(value) => setFormData(prev => ({ ...prev, pathType: value }))}
+                onValueChange={(value) => setFormData(prev => ({ ...prev, pathType: value, isAccessible: !NOT_STEP_FREE.has(value) }))}
                 required
               >
                 <SelectTrigger>
@@ -97,26 +98,42 @@ const PathDialog = ({ open, onOpenChange, onSave, initialData, isEdit }) => {
 
             {/* Start Point Input */}
             <div className="grid gap-2">
-              <Label htmlFor="startPoint">Start Point</Label>
+              <Label htmlFor="startPoint">Start Point (optional label)</Label>
               <Input
                 id="startPoint"
                 value={formData.startPoint}
                 onChange={(e) => setFormData(prev => ({ ...prev, startPoint: e.target.value }))}
                 placeholder="e.g., Main Entrance, Platform 1"
-                required
+                required={false}
               />
             </div>
 
             {/* End Point Input */}
             <div className="grid gap-2">
-              <Label htmlFor="endPoint">End Point</Label>
+              <Label htmlFor="endPoint">End Point (optional label)</Label>
               <Input
                 id="endPoint"
                 value={formData.endPoint}
                 onChange={(e) => setFormData(prev => ({ ...prev, endPoint: e.target.value }))}
                 placeholder="e.g., Platform 2, Ticket Counter"
-                required
+                required={false}
               />
+            </div>
+
+            {/* Levels: a walkway lies on one level; stairs/lifts/escalators/ramps join two levels (draw them from the lower end to the upper end) */}
+            <div className="grid grid-cols-2 gap-2">
+              <div className="grid gap-2">
+                <Label htmlFor="level">{VERTICAL.has(formData.pathType) ? "From level (start of line)" : "Level"}</Label>
+                <Input id="level" type="number" value={formData.level}
+                  onChange={(e) => setFormData(prev => ({ ...prev, level: e.target.value }))} />
+              </div>
+              {VERTICAL.has(formData.pathType) && (
+                <div className="grid gap-2">
+                  <Label htmlFor="levelTo">To level (end of line)</Label>
+                  <Input id="levelTo" type="number" value={formData.levelTo}
+                    onChange={(e) => setFormData(prev => ({ ...prev, levelTo: e.target.value }))} />
+                </div>
+              )}
             </div>
 
             {/* Description Input */}
@@ -140,7 +157,7 @@ const PathDialog = ({ open, onOpenChange, onSave, initialData, isEdit }) => {
                 className="h-4 w-4 rounded border-gray-300"
               />
               <Label htmlFor="isAccessible" className="text-sm font-medium">
-                Wheelchair Accessible Route
+                Step-free (usable by wheelchairs)
               </Label>
             </div>
           </div>

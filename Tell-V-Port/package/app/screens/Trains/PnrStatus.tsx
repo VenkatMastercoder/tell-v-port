@@ -5,6 +5,7 @@ import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigation/RootStackParamList';
 import Header from '../../layout/Header';
 import { COLORS, FONTS } from '../../constants/theme';
+import { API_URL } from '../../config';
 
 interface PassengerInfo {
   booking_status: string;
@@ -71,7 +72,7 @@ const PnrStatus = ({ navigation }: PnrStatusScreenProps) => {
     setIsLoading(true);
     try {
       const response = await fetch(
-        `https://tell-v-port-production.up.railway.app/v1/app/train/pnr-status?pnr=${pnrNumber}`
+        `${API_URL}/v1/app/train/pnr-status?pnr=${pnrNumber}`
       );
       
       const data = await response.json();

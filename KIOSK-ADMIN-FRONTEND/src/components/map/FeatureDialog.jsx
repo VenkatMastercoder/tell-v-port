@@ -33,34 +33,44 @@ const facilityTypes = [
   { value: "information_desk", label: "Information Desk" },
   { value: "waiting_area", label: "Waiting Area" },
   { value: "shop", label: "Shop" },
+  { value: "kiosk", label: "Information Kiosk (BLE reference receiver)" },
+  { value: "ble_beacon", label: "BLE Beacon" },
 ];
 
+const EMPTY = { name: "", facilityType: "", description: "", level: "0", beaconId: "", txPower: "-59", height: "3", kioskId: "" };
+
 const FeatureDialog = ({ open, onOpenChange, onSave, initialData, isEdit }) => {
-  const [formData, setFormData] = useState({
-    name: "",
-    facilityType: "",
-    description: "",
-  });
+  const [formData, setFormData] = useState(EMPTY);
 
   useEffect(() => {
     if (initialData && isEdit) {
       setFormData({
+        ...EMPTY,
         name: initialData.name || "",
         facilityType: initialData.facilityType || "",
         description: initialData.description || "",
+        level: String(initialData.level ?? 0),
+        beaconId: initialData.beaconId || "",
+        txPower: String(initialData.txPower ?? -59),
+        height: String(initialData.height ?? 3),
+        kioskId: initialData.kioskId || "",
       });
     } else {
-      setFormData({
-        name: "",
-        facilityType: "",
-        description: "",
-      });
+      setFormData(EMPTY);
     }
   }, [initialData, isEdit]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave(formData);
+    // Only store the fields that matter for the chosen type, with numbers as numbers (read by nav-engine).
+    const out = { name: formData.name, facilityType: formData.facilityType, description: formData.description, level: Number(formData.level) || 0 };
+    if (formData.facilityType === "ble_beacon") {
+      out.beaconId = formData.beaconId || formData.name;
+      out.txPower = Number(formData.txPower);
+      out.height = Number(formData.height);
+    }
+    if (formData.facilityType === "kiosk") out.kioskId = formData.kioskId || formData.name;
+    onSave(out);
   };
 
   return (
@@ -100,6 +110,42 @@ const FeatureDialog = ({ open, onOpenChange, onSave, initialData, isEdit }) => {
                 </SelectContent>
               </Select>
             </div>
+            <div className="grid gap-2">
+              <Label htmlFor="level">Level</Label>
+              <Input
+                id="level"
+                type="number"
+                value={formData.level}
+                onChange={(e) => setFormData(prev => ({ ...prev, level: e.target.value }))}
+                placeholder="0 = platforms/concourse, 1 = foot-over-bridge"
+              />
+            </div>
+            {formData.facilityType === "ble_beacon" && (
+              <div className="grid grid-cols-3 gap-2">
+                <div className="grid gap-2">
+                  <Label htmlFor="beaconId">Beacon ID</Label>
+                  <Input id="beaconId" value={formData.beaconId} placeholder="e.g., B12 or iBeacon major-minor"
+                    onChange={(e) => setFormData(prev => ({ ...prev, beaconId: e.target.value }))} />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="txPower">RSSI at 1 m (dBm)</Label>
+                  <Input id="txPower" type="number" value={formData.txPower}
+                    onChange={(e) => setFormData(prev => ({ ...prev, txPower: e.target.value }))} />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="height">Mount height (m)</Label>
+                  <Input id="height" type="number" step="0.1" value={formData.height}
+                    onChange={(e) => setFormData(prev => ({ ...prev, height: e.target.value }))} />
+                </div>
+              </div>
+            )}
+            {formData.facilityType === "kiosk" && (
+              <div className="grid gap-2">
+                <Label htmlFor="kioskId">Kiosk ID</Label>
+                <Input id="kioskId" value={formData.kioskId} placeholder="e.g., K1 (the kiosk screen is opened with ?kiosk=K1)"
+                  onChange={(e) => setFormData(prev => ({ ...prev, kioskId: e.target.value }))} />
+              </div>
+            )}
             <div className="grid gap-2">
               <Label htmlFor="description">Description</Label>
               <Input

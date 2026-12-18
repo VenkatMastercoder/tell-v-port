@@ -14,7 +14,8 @@
     "prisma:generate": "prisma generate",
     "prisma:studio": "prisma studio",
     "prisma:reset": "prisma migrate reset",
-    "sentry:sourcemaps": "sentry-cli sourcemaps inject --org edu-engineering-4f --project node-express ./dist && sentry-cli sourcemaps upload --org edu-engineering-4f --project node-express ./dist"
+    "sentry:sourcemaps": "sentry-cli sourcemaps inject --org edu-engineering-4f --project node-express ./dist && sentry-cli sourcemaps upload --org edu-engineering-4f --project node-express ./dist",
+    "seed:demo-map": "ts-node prisma/seed/demoMap.ts"
   },
   "author": "Venkatesan",
   "license": "ISC",
@@ -47,7 +48,8 @@
     "uuid": "^10.0.0",
     "winston": "^3.17.0",
     "yamljs": "^0.3.0",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "nav-engine": "file:../NAV-ENGINE"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",

@@ -1,0 +1,30 @@
+{
+ "runDate": "2026-12-18",
+ "machine": "Apple M4, 10 cores, Node v22.18.0",
+ "buildMs": 0.29361581999999997,
+ "routeMs": 0.021571166000000006,
+ "commissionMs": 0.40853125000000007,
+ "calMs": 0.7144522950000001,
+ "pf": [
+  {
+   "particles": 150,
+   "msPerUpdate": 0.5230373395638629,
+   "meanError": 2.994882408174742
+  },
+  {
+   "particles": 300,
+   "msPerUpdate": 0.6292480529595014,
+   "meanError": 3.012099419206244
+  },
+  {
+   "particles": 600,
+   "msPerUpdate": 1.1694629413291795,
+   "meanError": 2.9896642869566796
+  },
+  {
+   "particles": 1000,
+   "msPerUpdate": 1.884918656801661,
+   "meanError": 3.0492889686773417
+  }
+ ]
+}

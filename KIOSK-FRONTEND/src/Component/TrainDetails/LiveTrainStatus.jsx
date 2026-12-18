@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 import { useState } from "react";
 
 const LiveTrainStatus = () => {
@@ -49,7 +50,7 @@ const LiveTrainStatus = () => {
     try {
       setError(null); // Reset error
       const response = await fetch(
-        `https://tell-v-port-production.up.railway.app/v1/app/train/train-live-status?train_number=${trainNumber}&date=${date}`
+        `${API_URL}/v1/app/train/train-live-status?train_number=${trainNumber}&date=${date}`
       );
       if (!response.ok) {
         throw new Error("Failed to fetch train status.");

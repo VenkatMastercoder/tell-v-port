@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity, Modal, TextInput, Alert, SafeAreaView } from 'react-native';
 import WebView from 'react-native-webview';
 import { useStationMapStore } from '../../store/useStationMapStore';
+import { API_URL } from '../../config';
 
 interface QRCodeData {
   type: string;
@@ -29,7 +30,7 @@ const OpenStreetMapComponent: React.FC = () => {
   // Load map data when component mounts
   useEffect(() => {
     console.log('Fetching map data...');
-    fetch('https://tell-v-port-production.up.railway.app/v1/app/map?map_type=MAP2D') 
+    fetch(`${API_URL}/v1/app/map?map_type=MAP2D`) 
       .then(response => {
         console.log('Map API response received:', response.status);
         return response.json();
@@ -224,7 +225,7 @@ const OpenStreetMapComponent: React.FC = () => {
     setMapLoadFailed(false);
     
     // Re-fetch the map data
-    fetch('https://tell-v-port-production.up.railway.app/v1/app/map?map_type=MAP2D') 
+    fetch(`${API_URL}/v1/app/map?map_type=MAP2D`) 
       .then(response => {
         console.log('Map API response received:', response.status);
         return response.json();
@@ -699,7 +700,7 @@ const OpenStreetMapComponent: React.FC = () => {
             // If no data is received in 5 seconds, try to fetch it directly
             setTimeout(function() {
               if (!mapData) {
-                fetch('https://tell-v-port-production.up.railway.app/v1/app/map?map_type=MAP2D') 
+                fetch(`${API_URL}/v1/app/map?map_type=MAP2D`) 
                   .then(response => response.json())
                   .then(data => {
                     console.log('Map data loaded directly by WebView');

@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 import { useState } from "react";
 
@@ -156,7 +157,7 @@ const TrainSchedule = () => {
     try {
       setError(null); // Reset error
       const response = await fetch(
-        `https://tell-v-port-production.up.railway.app/v1/app/train/train-info?train_number=${trainNumber}`
+        `${API_URL}/v1/app/train/train-info?train_number=${trainNumber}`
       );
       const data = await response.json();
       if (data.success && data.data.body.length > 0) {

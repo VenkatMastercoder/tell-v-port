@@ -4,6 +4,7 @@ import { BottomTabParamList } from "./BottomTabParamList";
 export type RootStackParamList = {
   DrawerNavigation: NavigatorScreenParams<BottomTabParamList>;
   Demo: undefined;
+  IndoorNavigation: { kiosk?: string; dest?: string; acc?: string; sim?: string };
   ChooseLanguage: undefined;
   SignUp: undefined; 
   SingIn: undefined;

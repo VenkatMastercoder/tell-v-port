@@ -4,3 +4,6 @@
 *.log
 node_modules/
 .next/
+
+# python venv for figures/report
+.venv-docs/

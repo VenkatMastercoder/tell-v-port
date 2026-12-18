@@ -1,0 +1,57 @@
+{
+ "runDate": "2026-12-18",
+ "machine": "Apple M4, 10 cores, Node v22.18.0",
+ "seeds": [
+  101,
+  102,
+  103
+ ],
+ "normal": {
+  "n": 360,
+  "mean": {
+   "shortest": 203.54689709045505,
+   "estimated": 193.13246385387967,
+   "oracle": 197.84725383268548
+  },
+  "p90": {
+   "shortest": 320.10809952364,
+   "estimated": 308.31396862823334,
+   "oracle": 322.42654382593594
+  },
+  "deadline": {
+   "shortest": 0.5388888888888889,
+   "estimated": 0.6555555555555556,
+   "oracle": 0.6166666666666667
+  },
+  "faster10": 0.18611111111111112,
+  "slower10": 0.016666666666666666,
+  "rerouted": 0.38333333333333336,
+  "savedWhenRerouted": 27.16808670410957,
+  "p": 0.00009999000099990002,
+  "stairsInAccessible": 0
+ },
+ "accessible": {
+  "n": 326,
+  "mean": {
+   "shortest": 268.4600131732122,
+   "estimated": 268.4600131732122,
+   "oracle": 268.4600131732122
+  },
+  "p90": {
+   "shortest": 374.82082692052927,
+   "estimated": 374.82082692052927,
+   "oracle": 374.82082692052927
+  },
+  "deadline": {
+   "shortest": 0.25766871165644173,
+   "estimated": 0.25766871165644173,
+   "oracle": 0.25766871165644173
+  },
+  "faster10": 0,
+  "slower10": 0,
+  "rerouted": 0,
+  "savedWhenRerouted": null,
+  "p": 1,
+  "stairsInAccessible": 0
+ }
+}

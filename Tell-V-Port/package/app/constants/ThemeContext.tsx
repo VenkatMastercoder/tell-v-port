@@ -6,6 +6,12 @@ import {
   } from '@react-navigation/native';
 import { COLORS } from "./theme";
 
+// Deep link from the kiosk hand-off QR code: tellvport://navigate?kiosk=K1&dest=<facilityId>&acc=0
+const linking: any = {
+  prefixes: ["tellvport://"],
+  config: { screens: { IndoorNavigation: "navigate" } },
+};
+
 
 const lightTheme = {
     ...NavigationDefaultTheme,
@@ -65,7 +71,7 @@ export const ThemeContextProvider = ({children}: ThemeContextProviderProps) => {
   
     return (
         <ThemeContext.Provider value={authContext}>
-            <NavigationContainer theme={theme}>
+            <NavigationContainer theme={theme} linking={linking}>
                 {children}
             </NavigationContainer>
         </ThemeContext.Provider>

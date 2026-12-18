@@ -18,8 +18,21 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import axios from "axios";
 import Header from "./Header";
-import { Marker, Popup } from "leaflet";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
+
+
+const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+const pathPopup = (p) => `
+  <div class="font-bold">${p.startPoint || p.endPoint ? `${esc(p.startPoint)} → ${esc(p.endPoint)}` : esc(p.pathType)}</div>
+  <div>Type: ${esc(p.pathType)} · level ${esc(p.level ?? 0)}${p.levelTo !== undefined ? ` → ${esc(p.levelTo)}` : ""}</div>
+  ${p.isAccessible ? "<div>♿ Step-free</div>" : ""}`;
+
+const facilityPopup = (p) => `
+  <div class="font-bold">${esc(p.name)}</div>
+  <div>${esc(p.facilityType)} · level ${esc(p.level ?? 0)}${p.beaconId ? ` · beacon ${esc(p.beaconId)} (${esc(p.txPower)} dBm @1 m)` : ""}${p.kioskId ? ` · kiosk ${esc(p.kioskId)}` : ""}</div>
+  <div>${esc(p.description)}</div>`;
 
 const Map = () => {
   const mapContainer = useRef(null);
@@ -28,6 +41,7 @@ const Map = () => {
   const drawControl = useRef(null);
   const currentFeature = useRef(null);
   const stationFeaturesGroup = useRef(null);
+  const suggestionLayer = useRef(null);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editMode, setEditMode] = useState(false);
@@ -66,17 +80,7 @@ const Map = () => {
       mapInstance.current.addLayer(stationFeaturesGroup.current);
     }
 
-    // Add default kiosk marker (This will appear for all stations)
-    const kioskMarker = L.marker([16.6542012, 74.261985], {
-      icon: L.divIcon({
-        html: '<i class="lucide-info"></i>',
-        className: 'custom-marker-icon kiosk-marker',
-        iconSize: [24, 24],
-        iconAnchor: [12, 12]
-      })
-    });
-    kioskMarker.bindPopup("Information Kiosk");
-    stationFeaturesGroup.current.addLayer(kioskMarker);
+    // Kiosks are now drawn as facilities of type "kiosk" (they are BLE reference receivers for nav-engine).
 
     const addPlatformMarker = (coords, number) => {
       const platformMarker = L.marker(coords, {
@@ -119,11 +123,7 @@ const Map = () => {
     }
   };
 
-  const fetchAndRenderMapData = async () => {
-    try {
-      const response = await axios.get('https://tell-v-port-production.up.railway.app/v1/app/map?map_type=MAP2D');
-      const mapData = response.data.data.map_full_json;
-      console.log("mapData", mapData)
+  const renderGeoJSON = (mapData) => {
       if (featureGroup.current && mapData) {
         // Clear existing layers
         featureGroup.current.clearLayers();
@@ -135,28 +135,55 @@ const Map = () => {
               // Handle paths
               if (feature.properties.type === 'path') {
                 applyFeatureStyle(layer, feature.properties.pathType, true);
-                layer.bindPopup(`
-                  <div class="font-bold">${feature.properties.startPoint} → ${feature.properties.endPoint}</div>
-                  <div>Type: ${feature.properties.pathType}</div>
-                  ${feature.properties.isAccessible ? '<div>♿ Wheelchair accessible</div>' : ''}
-                `);
+                layer.bindPopup(pathPopup(feature.properties));
               }
               // Handle facilities
               else {
                 applyFeatureStyle(layer, feature.properties.facilityType);
-                layer.bindPopup(`
-                  <div class="font-bold">${feature.properties.name}</div>
-                  <div>${feature.properties.description || ''}</div>
-                `);
+                layer.bindPopup(facilityPopup(feature.properties));
               }
               featureGroup.current.addLayer(layer);
             }
           }
         });
         setInitialDataLoaded(true);
+        setMapUpdated((prev) => prev + 1);
       }
+  };
+
+  const fetchAndRenderMapData = async () => {
+    try {
+      const response = await axios.get(`${API_URL}/v1/app/map?map_type=MAP2D`);
+      renderGeoJSON(response.data.data.map_full_json);
     } catch (error) {
       console.error('Error loading map data:', error);
+    }
+  };
+
+  const loadDemoStation = async () => {
+    if (featureGroup.current?.getLayers().length && !confirm("Replace the current drawing with the demo station?")) return;
+    try {
+      const response = await axios.get(`${API_URL}/v1/app/nav/demo-map`);
+      const data = response.data.data;
+      renderGeoJSON(data);
+      const bounds = L.geoJSON(data).getBounds();
+      if (bounds.isValid()) mapInstance.current.fitBounds(bounds);
+    } catch {
+      alert("Could not load the demo station from the backend.");
+    }
+  };
+
+  const showSuggestions = (points) => {
+    if (!mapInstance.current) return;
+    if (!suggestionLayer.current) {
+      suggestionLayer.current = new L.LayerGroup();
+      mapInstance.current.addLayer(suggestionLayer.current);
+    }
+    suggestionLayer.current.clearLayers();
+    for (const p of points) {
+      L.circleMarker([p.lat, p.lng], { radius: 7, color: "#dc2626", dashArray: "3 3", fillOpacity: 0.15 })
+        .bindPopup(`Suggested beacon (level ${p.level}): ${p.reason}`)
+        .addTo(suggestionLayer.current);
     }
   };
 
@@ -179,7 +206,6 @@ const Map = () => {
       maxZoom: 19,
     }).addTo(mapInstance.current);
 
-    L.marker([16.6542012, 74.261985]).addTo(mapInstance.current);
     featureGroup.current = new L.FeatureGroup();
     mapInstance.current.addLayer(featureGroup.current);
 
@@ -316,14 +342,12 @@ const Map = () => {
 
       applyFeatureStyle(currentFeature.current, properties.facilityType);
 
-      currentFeature.current.bindPopup(`
-        <div class="font-bold">${properties.name}</div>
-        <div>${properties.description || ""}</div>
-      `);
+      currentFeature.current.bindPopup(facilityPopup(properties));
 
       if (!editMode) {
         featureGroup.current.addLayer(currentFeature.current);
       }
+      setMapUpdated((prev) => prev + 1);
 
       currentFeature.current = null;
       setSelectedFeature(null);
@@ -348,17 +372,12 @@ const Map = () => {
 
       applyFeatureStyle(currentFeature.current, properties.pathType, true);
 
-      currentFeature.current.bindPopup(`
-        <div class="font-bold">${properties.startPoint} → ${
-        properties.endPoint
-      }</div>
-        <div>Type: ${properties.pathType}</div>
-        ${properties.isAccessible ? "<div>♿ Wheelchair accessible</div>" : ""}
-      `);
+      currentFeature.current.bindPopup(pathPopup(properties));
 
       if (!editMode) {
         featureGroup.current.addLayer(currentFeature.current);
       }
+      setMapUpdated((prev) => prev + 1);
 
       currentFeature.current = null;
       setSelectedFeature(null);
@@ -411,7 +430,7 @@ const Map = () => {
               const geoJSON = featureGroup.current.toGeoJSON();
               try {
                 const response = await axios.post(
-                  "https://tell-v-port-production.up.railway.app/v1/dashboard/map",
+                  `${API_URL}/v1/dashboard/map`,
                   {
                     map_type: "MAP2D",
                     map_full_json: geoJSON,
@@ -429,6 +448,8 @@ const Map = () => {
             }
           }}
           onExport={handleExport}
+          onLoadDemo={loadDemoStation}
+          onShowSuggestions={showSuggestions}
           updateTrigger={mapUpdated}
           onStationChange={handleStationChange}
           loading={loading}

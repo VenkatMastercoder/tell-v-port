@@ -1,0 +1,268 @@
+% Draft generated from NAV-ENGINE/results (test seeds 101-103, run 18 Dec 2026).
+% Before submission: fill in authors, verify every reference, add the field pilot (Table F-I) if recorded,
+% and rewrite in your own words. See docs/PAPER_GUIDE.md.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{url}
+\graphicspath{{figs/}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\begin{document}
+
+\title{Leveraging Bluetooth Low Energy (BLE) Beacons and Digital Kiosks for Real-Time Indoor Passenger Navigation in Railway Stations}
+
+\author{\IEEEauthorblockN{\todo{Author 1}}
+\IEEEauthorblockA{\textit{\todo{Department}} \\
+\textit{\todo{College}}\\
+\todo{City}, India \\
+\todo{email}}
+\and
+\IEEEauthorblockN{\todo{Author 2}}
+\IEEEauthorblockA{\textit{\todo{Department}} \\
+\textit{\todo{College}}\\
+\todo{City}, India \\
+\todo{email}}
+}
+
+\maketitle
+
+\begin{abstract}
+Passengers in large railway stations must find platforms, foot-over-bridges and facilities under crowds that build up with every train. Bluetooth Low Energy (BLE) beacons make phone-based indoor positioning affordable, but in a station two error sources are at their worst: each phone model reports received signal strength (RSSI) with a different offset, and human bodies attenuate the 2.4\,GHz signals, so the radio map changes with the crowd. We observe that stations already have information kiosks at fixed, known positions, and use them as BLE reference receivers. Kiosk--beacon links calibrate beacon offsets at commissioning and, during operation, their excess attenuation is turned into a walkway crowd-density map by radio tomography. When a passenger moves from the kiosk screen to the phone by scanning a QR code, the phone's receiver offset is estimated within seconds against the kiosk-calibrated model and tracking starts at a known position. Phones then run a particle filter constrained to the multi-level walkway graph with a prior along the planned route, and routing accounts for crowd density, step-free access and train departure times. In simulation of a five-platform station with two foot-over-bridges and three crowd scenarios, the system localizes passengers with a mean error of 2.3--2.6\,m (best baseline 3.7--4.2\,m), shows the correct next instruction 90\% of the time (baselines at most 80\%), and kiosk-estimated crowd-aware routing raises the share of passengers who catch their train from 53.9\% to 65.6\% in a surge scenario. Ablations show that the hand-off phone offset contributes most to localization accuracy, while the kiosk crowd estimate pays off mainly in routing.
+\end{abstract}
+
+\begin{IEEEkeywords}
+indoor positioning, Bluetooth Low Energy, beacons, digital kiosks, particle filter, radio tomographic imaging, crowd-aware routing, railway stations, accessibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+Large railway stations are among the hardest public buildings to navigate. A typical Indian station has five or more platforms connected by foot-over-bridges (FOBs) on a second level, facilities spread over concourses at both ends, and crowds that arrive in waves with every train. Passengers with heavy luggage, elderly passengers and wheelchair users additionally need step-free routes through lifts that exist only on some bridges. Information kiosks in stations today mostly show a static map.
+
+BLE beacons are a natural basis for indoor navigation: they are cheap, battery powered, and every smartphone can scan them \cite{zafari2019,davidson2017}. In a station, however, BLE positioning faces two problems at their worst. First, phones differ: the same beacon at the same distance is reported several decibels apart by different phone models, and a constant offset of a few decibels translates into metres of range error. Fingerprinting systems handle this with per-device calibration or surveys \cite{haeberlen2004}, which are impractical for anonymous passengers. Second, people absorb 2.4\,GHz signals \cite{kaemarungsi2004}, so the radio map of a platform at train arrival is not the radio map measured at night; methods that memorize a survey degrade exactly when they are needed.
+
+This paper exploits infrastructure that stations already have: the information kiosks. A kiosk stands at a known position and can listen to the same beacons as the phones. We use the kiosks as \emph{BLE reference receivers} in three ways. (i) At commissioning, kiosk--beacon links calibrate each beacon's offset. (ii) During operation, the drop of each kiosk--beacon link below its empty-station baseline measures crowd attenuation; combining many links by radio tomography gives a crowd-density map of the walkways, which drives crowd-aware routing and tells phones which links to trust less. (iii) The passenger usually starts at a kiosk: scanning the route's QR code hands navigation over to the phone at a known position, and the first seconds of scanning estimate that phone's receiver offset against the kiosk-calibrated model.
+
+The contributions are:
+\begin{enumerate}
+\item The use of station kiosks as BLE reference receivers for beacon calibration and for crowd sensing, including a tomographic crowd estimator for sparse, partly censored kiosk--beacon links on a walkway graph.
+\item A kiosk-to-phone hand-off that removes the phone's receiver offset and fixes the start position without any per-device survey.
+\item Multi-level, graph-constrained tracking with a route prior and a likelihood that widens on crowd-attenuated links, and crowd-, accessibility- and deadline-aware routing with turn-by-turn instructions.
+\item A reproducible evaluation with a station simulator, seven baselines, ablations and a development/test seed protocol, and a working system (admin map editor, backend, kiosk application and mobile application) built on one shared engine.
+\end{enumerate}
+All results in this paper are from simulation; Section~\ref{sec:limits} discusses what remains to be validated in the field. \todo{If the pilot (docs/DATA\_COLLECTION.md) is recorded, add it here and in Section~\ref{sec:results}.}
+
+\section{Related Work}
+\textbf{BLE and RF indoor positioning.} Surveys \cite{zafari2019,davidson2017} classify proximity, range-based (trilateration) and fingerprinting methods. Fingerprinting \cite{bahl2000,youssef2005}, including with BLE beacons \cite{faragher2015}, is accurate when the environment matches the survey but sensitive to changes in the environment and to the device \cite{kaemarungsi2004,haeberlen2004}.
+
+\textbf{Reference receivers.} LANDMARC \cite{ni2004} placed reference RFID tags at known positions and localized by comparing signal vectors; LEASE \cite{krishnan2004} used stationary emitters and sniffers to keep a radio map up to date. Our kiosks play the reference role without added infrastructure, and we use the reference links additionally for crowd sensing and for the phone hand-off.
+
+\textbf{Device-free sensing.} Radio tomographic imaging \cite{wilson2010} reconstructs attenuation images from many links of a dense sensor network; WiFi power measurements have been used to estimate occupancy \cite{depatla2015}. We adapt tomography to a few kiosks and many beacons, restricted to walkway cells, with lost links as censored constraints.
+
+\textbf{Map-constrained tracking and routing.} Constraining particle filters \cite{arulampalam2002} to building maps improves pedestrian tracking \cite{woodman2008}. Pedestrian speed decreases with density \cite{weidmann1993,fruin1971}, which we use for travel time on a time-dependent shortest-path search \cite{dijkstra1959}.
+
+\todo{Add 3--6 recent (2022--2026) papers on BLE navigation in transit stations / large public buildings and on crowd-aware indoor routing from IEEE Xplore; see PAPER\_GUIDE \S8.}
+
+\section{System Overview}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, text width=22mm, minimum height=10mm, fill=blue!4},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (admin) at (0,0) {Admin panel\\walkways, kiosks,\\beacons};
+\node[box] (back)  at (5.2,0) {Backend\\graph, routing,\\calibration, crowd};
+\node[box] (phone) at (0,-2.2) {Phone app\\BLE scan,\\particle filter};
+\node[box] (kiosk) at (5.2,-2.2) {Kiosk\\route, QR code,\\BLE receiver};
+\node[draw, dashed, rounded corners=2pt, minimum width=78mm, minimum height=5mm] (beac) at (2.6,-3.6) {BLE beacons at fixed, known positions};
+\draw[arr] (admin) -- node[above]{station map} (back);
+\draw[arr] ([xshift=-4mm]kiosk.north) -- node[left, align=right]{kiosk--beacon\\RSSI} ([xshift=-4mm]back.south);
+\draw[arr] ([xshift=4mm]back.south) -- node[right, align=left]{routes,\\crowd} ([xshift=4mm]kiosk.north);
+\draw[arr] (kiosk) -- node[above]{QR hand-off} (phone);
+\draw[arr] (back.west) -- node[above, sloped, pos=0.4]{calibration $\delta,\alpha$} (phone);
+\draw[arr, gray] ([xshift=-12mm]beac.north) -- (phone.south);
+\draw[arr, gray] ([xshift=12mm]beac.north) -- (kiosk.south);
+\end{tikzpicture}
+\caption{Architecture. All components use one navigation engine (graph, routing, calibration, tracking), so the kiosk, backend and phone agree on the map and the route.}
+\label{fig:arch}
+\end{figure}
+
+Fig.~\ref{fig:arch} shows the system. Station staff draw walkways (polylines with a level; staircases, lifts, escalators and ramps join two levels), facilities, kiosks and beacons on an existing admin map editor. The engine turns this GeoJSON into a multi-level walkway graph by snapping endpoints, splitting crossings and T-junctions, and attaching facilities, kiosks and beacons to their nearest walkway on their level. The backend answers route requests and collects kiosk observations; each kiosk shows routes and a QR code; the phone application continues navigation after the hand-off. The same engine runs in Node.js on the backend, in the browser on the kiosk and admin panel, and in a WebView on the phone.
+
+\section{Method}
+\subsection{Radio model}
+The expected RSSI of beacon $b$ at position $\mathbf{x}$ on level $\ell$ is
+\begin{equation}
+\hat r_b(\mathbf{x}) = P_b + \delta_b + \beta - 10\,n\log_{10} d_b(\mathbf{x}) - L_f\,|\ell-\ell_b|,
+\label{eq:model}
+\end{equation}
+with nominal 1\,m power $P_b$, beacon offset $\delta_b$, phone offset $\beta$, path-loss exponent $n=2$, floor loss $L_f=12$\,dB, and 3-D distance $d_b$ (phone at 1.2\,m, beacon at its mount height).
+
+\subsection{Commissioning}
+With the station empty (e.g., at night), each kiosk $k$ records the mean RSSI $r_{kb}$ of every beacon it hears. We fit $r_{kb} = P_b + \delta_b + g_k - 10\,n\log_{10} d_{kb} - L_f\Delta\ell + \varepsilon$ jointly for beacon offsets $\delta_b$ and kiosk gains $g_k$ by ridge least squares ($\lambda=4$ on $\delta$) on links up to 50\,m (longer links are only heard under favorable shadowing, which biases the slope), solving the normal equations exactly. The fitted $n$ is kept as a diagnostic only. Every heard pair stores a baseline $B_{kb}$.
+
+\subsection{Live crowd attenuation and tomography}
+In operation, each kiosk reports per-beacon means every 10\,s. The excess loss of link $(k,b)$ is $y_{kb} = B_{kb} - r_{kb}$. A link whose beacon is no longer heard, or that delivers fewer than 60\% of the expected packets, gives only a bound $y_{kb} \ge B_{kb} - S$ with sensitivity $S$. We model excess loss as crowd density along the link,
+\begin{equation}
+y_{kb} = \kappa \sum_c W_{kb,c}\,\rho_c ,
+\end{equation}
+where $\rho_c$ is the excess density of walkway cell $c$ (walkway pieces of at most 10\,m), $W_{kb,c}$ the length of the link over that cell (link samples within 7\,m of a walkway), and $\kappa$ the attenuation per person/m$^2$ per metre (0.25\,dB assumed). Densities are estimated by
+\begin{equation}
+\min_{\boldsymbol\rho\ge 0}\ \sum_l (y_l - \kappa W_l\boldsymbol\rho)^2 + \lambda_s\!\!\sum_{c\sim c'}\!(\rho_c-\rho_{c'})^2 + \lambda_0\|\boldsymbol\rho\|^2 ,
+\end{equation}
+where censored rows are penalized only when the prediction falls below the bound, using projected gradient descent. For the phones, a per-beacon attenuation rate $\alpha_b = \sum y\,d / (\sum d^2 + \epsilon)$ (dB/m) is computed from the links of beacon $b$, smoothed over time and interpolated to beacons no kiosk hears.
+
+\subsection{Kiosk-to-phone hand-off}
+The kiosk's route screen shows a QR code that opens the phone application with the kiosk, destination and step-free preference. During the first 4--5\,s at the kiosk the phone offset is estimated as
+\begin{equation}
+\beta = \operatorname*{median}_{b:\ \hat r_b > -92\,\mathrm{dBm}} \big(r_b - \hat r_b(\mathbf{x}_k)\big|_{\beta=0}\big),
+\end{equation}
+and tracking starts at the kiosk position $\mathbf{x}_k$. $\beta$ is an \emph{effective} offset: it also absorbs model mismatch at kiosk distances.
+
+\subsection{Graph-constrained tracking}
+Each of 600 particles holds an edge of the walkway graph, an offset along it, a direction and a speed. Speeds follow an Ornstein--Uhlenbeck process (mean 1.2\,m/s, time constant 5\,s), slower on stairs; particles turn around with a small probability; at junctions they follow the planned route with probability 0.8, otherwise a random branch, so detours stay representable. The likelihood of a 1\,s scan is
+\begin{equation}
+\log p(\mathbf{r}\mid\mathbf{x}) = \tau\sum_b \Big[\log t_\nu\big(r_b-\hat r_b(\mathbf{x});\sigma_b\big) - \log\frac{\sigma_b}{\sigma}\Big] + N(\mathbf{x}),
+\end{equation}
+a tempered ($\tau=0.6$) Student-$t$ ($\nu=4$, $\sigma=6$\,dB) whose scale widens on crowd-attenuated links, $\sigma_b = \sqrt{\sigma^2 + (\alpha_b d_b)^2}$; $N(\mathbf{x})$ penalizes beacons predicted to be strong but not heard. Two percent of particles are re-seeded near the strongest beacon for recovery; resampling is systematic. The estimate is the weighted position on the majority level, snapped to the graph. The application shows the next instruction from the progress along the route and re-plans after 6\,s more than 8\,m from it.
+
+\subsection{Routing and instructions}
+Edge cost is travel time: walkways $\ell_e/v(\rho_e)$ with Weidmann's speed--density relation $v(\rho)=1.34\,(1-e^{-1.913(1/\rho-1/5.4)})$ \cite{weidmann1993}, stairs at half that speed plus 4\,s, lifts $30(1+\rho)+12$\,s of waiting and ride; step-free mode removes stairs and escalators. Densities come from the kiosk crowd map when kiosks have reported in the last two minutes. Instructions are generated from turn angles, level changes (``take the lift up to the foot-over-bridge'') and landmarks; with a train departure time the route is checked against it.
+
+\subsection{Beacon placement}
+The admin panel suggests beacon positions: first every junction, stair/lift landing and kiosk without a beacon within 8\,m on the same level, then gap filling so that no walkway point is farther than half the target spacing from a beacon.
+
+\section{Evaluation Setup}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_station.pdf}
+\caption{Simulated station: five platforms, main and north concourses, two foot-over-bridges (FOB-A with lifts at $x=50$\,m, FOB-B stairs only at $x=150$\,m), 69 beacons and six kiosks (K5, K6 on the bridges).}
+\label{fig:station}
+\end{figure}
+
+\textbf{Station and channel.} Fig.~\ref{fig:station} shows the simulated station (77 graph nodes, 84 edges, 24 facilities). The simulated channel deliberately differs from the model the methods assume: path-loss exponent 2.2, floor loss 14\,dB, spatially correlated shadowing ($\sigma=4$\,dB, 4\,m), fast fading ($4+0.8\rho$\,dB), per-beacon transmit spread 2.5\,dB, 5\,dB body loss when the passenger faces away from a beacon, crowd attenuation $\kappa=0.3$\,dB per person/m$^2$ per metre, packet loss $10\%+4\%\rho$, 5\,Hz advertising, phone sensitivity $-98$\,dBm, kiosk sensitivity $-100$\,dBm and kiosk antenna gain $4\pm1$\,dB. Each journey's phone has an offset drawn from $\mathcal N(0,4^2)$\,dB.
+
+\textbf{Crowds and passengers.} Off-peak (0.15 persons/m$^2$), peak (0.6 plus queues and a busy bridge) and surge (peak plus a train-arrival wave every 5\,min that fills the island platform and FOB-A up to about 3 persons/m$^2$). Passengers start at a kiosk (5\,s hand-off), walk the planned route at the Weidmann speed of the local density, pause, and take a detour in 25\% of journeys.
+
+\textbf{Baselines.} Proximity (strongest beacon), weighted centroid, least-squares trilateration, trilateration with a Kalman filter, $k$NN fingerprinting on an off-peak survey (2\,m grid), a free-space particle filter and a graph particle filter, all with the static model (Eq.~\ref{eq:model} with $\delta=\beta=0$) as deployed BLE systems use; and trilateration with a Kalman filter plus our kiosk corrections, to show that calibration alone does not explain the result. An oracle filter that knows the true mean channel bounds what noise allows.
+
+\textbf{Metrics and protocol.} Error is the horizontal distance between the estimate, snapped to the nearest walkway, and the truth, scored every second while walking. We also report floor accuracy, the share of seconds in which the displayed next instruction is correct, and false off-route alarms ($>8$\,m from the route while on it). Design choices were made on development seeds; the reported numbers use test seeds 101--103 (60 journeys per scenario), run once. Confidence intervals are bootstrapped over journeys; $p$-values come from paired randomization tests on per-journey mean error.
+
+\section{Results}\label{sec:results}
+\begin{table}[t]
+\caption{Mean localization error (m) [95\% CI] in simulation}
+\label{tab:loc}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & Off-peak & Peak & Surge \\
+\midrule
+Proximity & 5.41 [5.2,5.6] & 5.15 [4.9,5.4] & 4.97 [4.8,5.2] \\
+Weighted centroid & 4.15 [3.9,4.4] & 3.79 [3.6,4.1] & 3.65 [3.5,3.9] \\
+Trilateration & 9.51 [8.2,10.9] & 11.54 [9.9,13.3] & 12.04 [10.4,13.8] \\
+Trilateration + KF & 7.91 [6.9,9.0] & 9.28 [8.1,10.6] & 9.71 [8.5,11.1] \\
+Fingerprinting $k$NN & 3.61 [2.4,5.1] & 7.97 [5.4,11.1] & 11.15 [8.5,14.0] \\
+Free-space PF & 6.67 [5.2,8.4] & 9.69 [7.8,11.9] & 11.19 [9.1,13.4] \\
+Graph PF (static) & 5.55 [4.3,6.9] & 8.47 [6.6,10.6] & 10.40 [8.4,12.6] \\
+Trilat.+KF+kiosk cal. & 5.38 [5.0,5.8] & 4.70 [4.3,5.1] & 4.74 [4.4,5.1] \\
+\textbf{Ours} & \textbf{2.61} [2.4,2.9] & \textbf{2.30} [2.1,2.5] & \textbf{2.46} [2.2,2.7] \\
+\midrule
+Oracle channel (bound) & 0.65 & 0.88 & 0.93 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize All baselines differ from Ours with $p<0.001$ except fingerprinting off-peak ($p=0.154$).
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_cdf_surge.pdf}
+\caption{CDF of localization error in the surge scenario (simulation).}
+\label{fig:cdf}
+\end{figure}
+
+\textbf{Accuracy (RQ1).} Table~\ref{tab:loc} and Fig.~\ref{fig:cdf}: the proposed system is the most accurate in all scenarios (2.3--2.6\,m) and is the only method whose error does not grow with the crowd. Fingerprinting matches it off-peak, when the conditions equal its survey ($p=0.154$), but degrades to 11.2\,m in surge. Range-based methods suffer most from the unknown phone offset and crowd loss; adding our kiosk corrections to trilateration halves its error in surge (9.7 to 4.7\,m), but it still stays twice as large as ours. In surge, Ours shows the correct next instruction in 89.6\% of on-route seconds (best baseline 78.4\%), always identifies the level (platform vs bridge; point estimators err in about 10\% of seconds), and raises a false ``off route'' alarm in 0.9\% of seconds (baselines 2.9--21.6\%); median and 90th-percentile errors are 1.85 and 5.54\,m.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ablation.pdf}
+\caption{Ablation in the surge scenario: increase in mean error when one component is removed or replaced (symlog axis; $p$ from paired tests).}
+\label{fig:abl}
+\end{figure}
+
+\textbf{Component contributions (RQ2).} Fig.~\ref{fig:abl}. Removing the hand-off phone offset is by far the largest loss (+6.60\,m). Removing all kiosk calibration costs +0.16\,m ($p=0.002$), the graph constraint +0.14\,m ($p=0.032$) and the route prior +0.08\,m ($p<0.001$); the route prior does not trap the filter on detours (2.86 vs 2.93\,m on journeys with a detour). Two natural alternatives are worse: fitting the path-loss exponent to the station (+0.77\,m), because the fit is noisy, and subtracting the estimated crowd loss from the expected RSSI (+0.20\,m), because the estimate is spatially coarse; using it to widen the likelihood is what helps. The live crowd term on its own adds little to localization (+0.02\,m, $p=0.050$), and the anchored start adds nothing once $\beta$ is known ($p=0.963$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_handoff_offset.pdf}
+\caption{Mean error vs phone receiver offset, with and without the hand-off offset estimate (peak scenario).}
+\label{fig:handoff}
+\end{figure}
+
+\textbf{Hand-off.} With the hand-off, tracking converges immediately in all journeys and the mean error over the first 20\,s is 1.97\,m, against 5.76\,m (79.2\% converged within 10\,s) for a phone-only start. Fig.~\ref{fig:handoff}: without the offset estimate, phones that read beacons weaker than the model expects are lost (27.0\,m at $-10$\,dB); with it, accuracy is flat (2.3--3.0\,m) over a 20\,dB range of offsets. The estimated $\beta$ differs from the drawn device offset by $-4.9$\,dB on average because it also absorbs the model's path-loss mismatch at kiosk distances; it is a correction of the whole model, not a measurement of the device alone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_crowd_timeseries.pdf}
+\caption{Mean walkway crowd density in the surge scenario: simulated truth and estimate from six kiosks.}
+\label{fig:crowd}
+\end{figure}
+
+\textbf{Crowd sensing (RQ3).} Six kiosks track each train wave (Fig.~\ref{fig:crowd}), with a lag of about 30\,s and an under-estimate of the peaks (mean 0.77 vs 1.02 persons/m$^2$ in surge, partly due to the assumed $\kappa=0.25$ vs the true 0.3). Spatially, the estimate ranks walkway densities well within 35\,m of a kiosk (Spearman 0.81, MAE 0.28 persons/m$^2$ in surge) and poorly farther away (0.38, 0.47). Ground-level kiosks could not observe the bridge decks; one kiosk per level is needed. For localization the number of reference kiosks matters little (2.85\,m with none to 2.69\,m with six, not significant).
+
+\begin{table}[t]
+\caption{Crowd-aware routing, surge scenario (360 trips, simulation)}
+\label{tab:route}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Route choice & Mean (s) & P90 (s) & Caught train \\
+\midrule
+Shortest (static map) & 204 & 320 & 53.9\% \\
+\textbf{Crowd-aware, kiosk est.} & \textbf{193} & \textbf{308} & \textbf{65.6\%} \\
+Oracle snapshot at departure & 198 & 322 & 61.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Routing (RQ4).} Table~\ref{tab:route}: travel times are measured by walking each chosen route through the true, time-varying crowd. Routing on the kiosk estimate changed the route in 38.3\% of trips, saving 27\,s when it did, and raised the share of trains caught from 53.9\% to 65.6\% ($p<0.001$ on travel time); 1.7\% of trips became more than 10\% slower. It also beat a snapshot of the true crowd at departure, because the crowd keeps changing during the walk; this is specific to the simulated wave pattern and should not be generalized. In step-free mode no route used stairs or escalators, and crowd awareness never changed the route, since only FOB-A has lifts; there its value is a realistic ETA and departure warning.
+
+\textbf{Placement and cost (RQ5).} Decision-point placement with 48 beacons (30\,m spacing) gave 2.55\,m, better than a uniform grid with 78 beacons (2.65\,m); at 20\,m spacing it reached 2.33\,m with 69 beacons. On a laptop CPU (Apple M4, one thread), a particle-filter update takes 1.2\,ms for 600 particles (0.5\,ms for 150, with the same accuracy), a route query 0.02\,ms and a kiosk calibration update including tomography 0.7\,ms, so the method fits easily into a 1\,s scan period on a phone.
+
+\section{Discussion and Limitations}\label{sec:limits}
+All results come from simulation of a synthetic station. The simulator models the effects the method targets (device offsets, crowd attenuation, body shadowing, packet loss, multi-level layout) with parameters that differ from the estimator's assumptions, but real stations add multipath from trains and metal structures, interference, and crowd behaviour that a hotspot model does not capture. Crowd sensing is limited to the neighbourhood of kiosks; stations with few kiosks will sense little of their platforms. We did not measure battery use or test iOS, where background BLE scanning is restricted. Privacy is favorable: beacons only broadcast, phones only listen, and kiosks observe beacons rather than passengers. \todo{Field pilot: corridor/campus building with 10--15 beacons, one kiosk receiver per floor, two phone models; replace this paragraph's first sentence with its result.}
+
+\section{Conclusion}
+Information kiosks that stations already have can serve as BLE reference receivers. In simulation, using them to calibrate beacons, sense crowds and hand navigation over to the phone yields 2.3--2.6\,m tracking accuracy that stays stable under crowds, correct instructions about 90\% of the time, and crowd-aware routes that help more passengers catch their trains. The single most valuable step is the hand-off offset estimate; the crowd map matters most for routing. Future work is a field pilot in a station, crowd sensing from phones as additional receivers, and fusion with pedestrian dead reckoning.
+
+\section*{Acknowledgment}
+\todo{Guide, department. Disclose AI assistance as required by the venue (the software and documentation were developed with the help of an AI coding assistant).}
+
+\begin{thebibliography}{00}
+\bibitem{zafari2019} F. Zafari, A. Gkelias, and K. K. Leung, ``A survey of indoor localization systems and technologies,'' \textit{IEEE Commun. Surveys Tuts.}, vol. 21, no. 3, pp. 2568--2599, 2019.
+\bibitem{davidson2017} P. Davidson and R. Pich\'e, ``A survey of selected indoor positioning methods for smartphones,'' \textit{IEEE Commun. Surveys Tuts.}, vol. 19, no. 2, pp. 1347--1370, 2017.
+\bibitem{ni2004} L. M. Ni, Y. Liu, Y. C. Lau, and A. P. Patil, ``LANDMARC: Indoor location sensing using active RFID,'' \textit{Wireless Networks}, vol. 10, no. 6, pp. 701--710, 2004.
+\bibitem{krishnan2004} P. Krishnan, A. S. Krishnakumar, W.-H. Ju, C. Mallows, and S. Ganu, ``A system for LEASE: Location estimation assisted by stationary emitters for indoor RF wireless networks,'' in \textit{Proc. IEEE INFOCOM}, 2004.
+\bibitem{wilson2010} J. Wilson and N. Patwari, ``Radio tomographic imaging with wireless networks,'' \textit{IEEE Trans. Mobile Comput.}, vol. 9, no. 5, pp. 621--632, 2010.
+\bibitem{faragher2015} R. Faragher and R. Harle, ``Location fingerprinting with Bluetooth Low Energy beacons,'' \textit{IEEE J. Sel. Areas Commun.}, vol. 33, no. 11, pp. 2418--2428, 2015.
+\bibitem{bahl2000} P. Bahl and V. N. Padmanabhan, ``RADAR: An in-building RF-based user location and tracking system,'' in \textit{Proc. IEEE INFOCOM}, 2000.
+\bibitem{youssef2005} M. Youssef and A. Agrawala, ``The Horus WLAN location determination system,'' in \textit{Proc. ACM MobiSys}, 2005.
+\bibitem{kaemarungsi2004} K. Kaemarungsi and P. Krishnamurthy, ``Properties of indoor received signal strength for WLAN location fingerprinting,'' in \textit{Proc. MobiQuitous}, 2004.
+\bibitem{haeberlen2004} A. Haeberlen \textit{et al.}, ``Practical robust localization over large-scale 802.11 wireless networks,'' in \textit{Proc. ACM MobiCom}, 2004.
+\bibitem{depatla2015} S. Depatla, A. Muralidharan, and Y. Mostofi, ``Occupancy estimation using only WiFi power measurements,'' \textit{IEEE J. Sel. Areas Commun.}, vol. 33, no. 7, pp. 1381--1393, 2015.
+\bibitem{woodman2008} O. Woodman and R. Harle, ``Pedestrian localisation for indoor environments,'' in \textit{Proc. ACM UbiComp}, 2008.
+\bibitem{arulampalam2002} M. S. Arulampalam, S. Maskell, N. Gordon, and T. Clapp, ``A tutorial on particle filters for online nonlinear/non-Gaussian Bayesian tracking,'' \textit{IEEE Trans. Signal Process.}, vol. 50, no. 2, pp. 174--188, 2002.
+\bibitem{weidmann1993} U. Weidmann, ``Transporttechnik der Fussg\"anger,'' Schriftenreihe des IVT Nr. 90, ETH Z\"urich, 1993.
+\bibitem{fruin1971} J. J. Fruin, \textit{Pedestrian Planning and Design}. New York: Metropolitan Association of Urban Designers and Environmental Planners, 1971.
+\bibitem{dijkstra1959} E. W. Dijkstra, ``A note on two problems in connexion with graphs,'' \textit{Numerische Mathematik}, vol. 1, pp. 269--271, 1959.
+\end{thebibliography}
+
+\end{document}

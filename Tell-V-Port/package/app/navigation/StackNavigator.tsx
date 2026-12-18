@@ -8,6 +8,7 @@ import { RootStackParamList } from "./RootStackParamList";
 import { View } from "react-native";
 import { useNavigation, useTheme } from "@react-navigation/native";
 import SignUp from "../screens/Auth/SignUp";
+import IndoorNavigation from "../screens/IndoorNavigation/IndoorNavigation";
 import SingIn from "../screens/Auth/SingIn";
 import OTPAuthentication from "../screens/Auth/OTPAuthentication";
 import BottomNavigation from "./BottomNavigation";
@@ -181,6 +182,7 @@ const StackNavigator = () => {
         <Stack.Screen name="Tabs" component={Tabs} />
         <Stack.Screen name="Tables" component={Tables} />
         <Stack.Screen name="Toggles" component={Toggles} />
+        <Stack.Screen name="IndoorNavigation" component={IndoorNavigation} />
       </Stack.Navigator>
     </View>
   );

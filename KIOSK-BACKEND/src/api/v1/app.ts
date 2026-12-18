@@ -72,14 +72,18 @@ const createApp = async (): Promise<Express> => {
   );
 
   // Rate limiting middleware
+  // Navigation traffic (kiosks report every 10 s, phones poll calibration) has its own budget.
+  const isNav = (req: Request) => /^\/v1\/(app|kiosk)\/nav\//.test(req.path);
   const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 100, // limit each IP to 100 requests per windowMs
     message: 'Too many requests from this IP, please try again later',
     standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
     legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+    skip: isNav,
   });
   app.use(limiter);
+  app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 3000, standardHeaders: true, legacyHeaders: false, skip: (req) => !isNav(req) }));
 
   // Parsing middleware
   app.use(express.json({

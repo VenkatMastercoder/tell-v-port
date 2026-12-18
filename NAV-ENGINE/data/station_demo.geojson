@@ -1,0 +1,2419 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "Main concourse",
+    "startPoint": "Concourse West",
+    "endPoint": "Concourse East",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26404688234281,
+      16.653865252707384
+     ],
+     [
+      74.26582841136967,
+      16.653865252707384
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "Entrance",
+    "startPoint": "Main Entrance",
+    "endPoint": "Concourse",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26456258811375,
+      16.653712539109083
+     ],
+     [
+      74.26456258811375,
+      16.653865252707384
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "Parking access",
+    "startPoint": "Parking",
+    "endPoint": "Concourse",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26418752937124,
+      16.65364067388635
+     ],
+     [
+      74.26418752937124,
+      16.653865252707384
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "platform_access",
+    "zone": "Passage West",
+    "startPoint": "Concourse",
+    "endPoint": "Platform 1",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26446882342812,
+      16.653865252707384
+     ],
+     [
+      74.26446882342812,
+      16.654044915764207
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "platform_access",
+    "zone": "Passage East",
+    "startPoint": "Concourse",
+    "endPoint": "Platform 1",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26531270559875,
+      16.653865252707384
+     ],
+     [
+      74.26531270559875,
+      16.654044915764207
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "Platform 1",
+    "startPoint": "Platform 1 West",
+    "endPoint": "Platform 1 East",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.264,
+      16.654044915764207
+     ],
+     [
+      74.26587529371248,
+      16.654044915764207
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "Platform 2/3",
+    "startPoint": "Platform 2/3 West",
+    "endPoint": "Platform 2/3 East",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26409376468563,
+      16.654278477738078
+     ],
+     [
+      74.26578152902687,
+      16.654278477738078
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "Platform 4/5",
+    "startPoint": "Platform 4/5 West",
+    "endPoint": "Platform 4/5 East",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26409376468563,
+      16.654521022864788
+     ],
+     [
+      74.26578152902687,
+      16.654521022864788
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "North concourse",
+    "startPoint": "North Concourse West",
+    "endPoint": "North Concourse East",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26423441171406,
+      16.654790517450024
+     ],
+     [
+      74.26564088199842,
+      16.654790517450024
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "main_walkway",
+    "zone": "North exit",
+    "startPoint": "North Concourse",
+    "endPoint": "North Exit",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26493764685624,
+      16.654790517450024
+     ],
+     [
+      74.26493764685624,
+      16.654898315284118
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "foot_over_bridge",
+    "level": 1,
+    "zone": "FOB-A",
+    "startPoint": "FOB-A South",
+    "endPoint": "FOB-A North",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26446882342812,
+      16.654044915764207
+     ],
+     [
+      74.26446882342812,
+      16.654278477738078
+     ],
+     [
+      74.26446882342812,
+      16.654521022864788
+     ],
+     [
+      74.26446882342812,
+      16.65468271961593
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "foot_over_bridge",
+    "level": 1,
+    "zone": "FOB-B",
+    "startPoint": "FOB-B South",
+    "endPoint": "FOB-B North",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26540647028436,
+      16.654044915764207
+     ],
+     [
+      74.26540647028436,
+      16.654278477738078
+     ],
+     [
+      74.26540647028436,
+      16.654521022864788
+     ],
+     [
+      74.26540647028436,
+      16.65468271961593
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-A stairs PF1",
+    "startPoint": "FOB-A stairs PF1",
+    "endPoint": "FOB-A stairs PF1",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26435630580536,
+      16.654044915764207
+     ],
+     [
+      74.26446882342812,
+      16.654044915764207
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "lift",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-A lift PF1",
+    "startPoint": "FOB-A lift PF1",
+    "endPoint": "FOB-A lift PF1",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26452508223949,
+      16.654044915764207
+     ],
+     [
+      74.26446882342812,
+      16.654044915764207
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-A stairs PF2/3",
+    "startPoint": "FOB-A stairs PF2/3",
+    "endPoint": "FOB-A stairs PF2/3",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26435630580536,
+      16.654278477738078
+     ],
+     [
+      74.26446882342812,
+      16.654278477738078
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "lift",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-A lift PF2/3",
+    "startPoint": "FOB-A lift PF2/3",
+    "endPoint": "FOB-A lift PF2/3",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26452508223949,
+      16.654278477738078
+     ],
+     [
+      74.26446882342812,
+      16.654278477738078
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-A stairs PF4/5",
+    "startPoint": "FOB-A stairs PF4/5",
+    "endPoint": "FOB-A stairs PF4/5",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26435630580536,
+      16.654521022864788
+     ],
+     [
+      74.26446882342812,
+      16.654521022864788
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "lift",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-A lift PF4/5",
+    "startPoint": "FOB-A lift PF4/5",
+    "endPoint": "FOB-A lift PF4/5",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26452508223949,
+      16.654521022864788
+     ],
+     [
+      74.26446882342812,
+      16.654521022864788
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 1,
+    "levelTo": 0,
+    "zone": "FOB-A stairs North",
+    "startPoint": "FOB-A stairs North",
+    "endPoint": "FOB-A stairs North",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26446882342812,
+      16.65468271961593
+     ],
+     [
+      74.26446882342812,
+      16.654790517450024
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "lift",
+    "level": 1,
+    "levelTo": 0,
+    "zone": "FOB-A lift North",
+    "startPoint": "FOB-A lift North",
+    "endPoint": "FOB-A lift North",
+    "isAccessible": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26446882342812,
+      16.65468271961593
+     ],
+     [
+      74.26454383517662,
+      16.654790517450024
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-B stairs PF1",
+    "startPoint": "FOB-B stairs PF1",
+    "endPoint": "FOB-B stairs PF1",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26551898790711,
+      16.654044915764207
+     ],
+     [
+      74.26540647028436,
+      16.654044915764207
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-B stairs PF2/3",
+    "startPoint": "FOB-B stairs PF2/3",
+    "endPoint": "FOB-B stairs PF2/3",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26551898790711,
+      16.654278477738078
+     ],
+     [
+      74.26540647028436,
+      16.654278477738078
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 0,
+    "levelTo": 1,
+    "zone": "FOB-B stairs PF4/5",
+    "startPoint": "FOB-B stairs PF4/5",
+    "endPoint": "FOB-B stairs PF4/5",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26551898790711,
+      16.654521022864788
+     ],
+     [
+      74.26540647028436,
+      16.654521022864788
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "path",
+    "pathType": "staircase",
+    "level": 1,
+    "levelTo": 0,
+    "zone": "FOB-B stairs North",
+    "startPoint": "FOB-B stairs North",
+    "endPoint": "FOB-B stairs North",
+    "isAccessible": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      74.26540647028436,
+      16.65468271961593
+     ],
+     [
+      74.26540647028436,
+      16.654790517450024
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "main-entrance",
+    "name": "Main Entrance",
+    "facilityType": "entrance",
+    "description": "Main entrance from the city side"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26456258811375,
+     16.6536945728034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "parking",
+    "name": "Parking",
+    "facilityType": "parking",
+    "description": "Two- and four-wheeler parking"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26418752937124,
+     16.65362270758067
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "ticket-counter",
+    "name": "Ticket Counter",
+    "facilityType": "ticket_counter",
+    "description": "Unreserved and reservation counters"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26432817639969,
+     16.653829320096015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "information-desk",
+    "name": "Information Desk",
+    "facilityType": "information_desk",
+    "description": "Enquiry"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26484388217061,
+     16.653829320096015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "cloakroom",
+    "name": "Cloakroom",
+    "facilityType": "cloakroom",
+    "description": "Luggage storage, 24 h"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26512517622749,
+     16.653829320096015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "waiting-hall",
+    "name": "Waiting Hall",
+    "facilityType": "waiting_area",
+    "description": "AC and general waiting hall"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26550023496999,
+     16.653829320096015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "restroom-concourse",
+    "name": "Restroom Concourse",
+    "facilityType": "restroom",
+    "description": "Near the waiting hall"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26573464668405,
+     16.653829320096015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "platform-1",
+    "name": "Platform 1",
+    "facilityType": "platform",
+    "description": "Platform 1"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.654017966305684
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "food-court",
+    "name": "Food Court",
+    "facilityType": "food_court",
+    "description": "Food plaza on Platform 1"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26489076451342,
+     16.65407186522273
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "restroom-platform-1",
+    "name": "Restroom Platform 1",
+    "facilityType": "restroom",
+    "description": "Platform 1, east end"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26561275259273,
+     16.65407186522273
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "platform-2",
+    "name": "Platform 2",
+    "facilityType": "platform",
+    "description": "Island platform 2/3, south face"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.654251528279552
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "platform-3",
+    "name": "Platform 3",
+    "facilityType": "platform",
+    "description": "Island platform 2/3, north face"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.6543054271966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "food-stall-pf2-3",
+    "name": "Food Stall PF2/3",
+    "facilityType": "shop",
+    "description": "Snacks and tea"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26467510573649,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "restroom-platform-2-3",
+    "name": "Restroom Platform 2/3",
+    "facilityType": "restroom",
+    "description": "Middle of island platform 2/3"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26510642329036,
+     16.6543054271966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "platform-4",
+    "name": "Platform 4",
+    "facilityType": "platform",
+    "description": "Island platform 4/5, south face"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.654494073406266
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "platform-5",
+    "name": "Platform 5",
+    "facilityType": "platform",
+    "description": "Island platform 4/5, north face"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.654547972323314
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "north-exit",
+    "name": "North Exit",
+    "facilityType": "exit",
+    "description": "Exit to the north side road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.654916281589802
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "restroom-north",
+    "name": "Restroom North",
+    "facilityType": "restroom",
+    "description": "North concourse"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26531270559875,
+     16.654817466908547
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "K1",
+    "name": "Concourse Kiosk",
+    "facilityType": "kiosk",
+    "kioskId": "K1",
+    "description": "Information kiosk, main concourse"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26470323514218,
+     16.653865252707384
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "K2",
+    "name": "Platform 1 Kiosk",
+    "facilityType": "kiosk",
+    "kioskId": "K2",
+    "description": "Information kiosk, Platform 1"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26503141154187,
+     16.654044915764207
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "K3",
+    "name": "Platform 2/3 Kiosk",
+    "facilityType": "kiosk",
+    "kioskId": "K3",
+    "description": "Information kiosk, Platform 2/3"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26484388217061,
+     16.654278477738078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "K4",
+    "name": "North Kiosk",
+    "facilityType": "kiosk",
+    "kioskId": "K4",
+    "description": "Information kiosk, north concourse"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.264750117485,
+     16.654790517450024
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "K5",
+    "name": "FOB-A Kiosk",
+    "facilityType": "kiosk",
+    "kioskId": "K5",
+    "level": 1,
+    "description": "Information kiosk on foot-over-bridge A"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26446882342812,
+     16.654395258725014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "K6",
+    "name": "FOB-B Kiosk",
+    "facilityType": "kiosk",
+    "kioskId": "K6",
+    "level": 1,
+    "description": "Information kiosk on foot-over-bridge B"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26540647028436,
+     16.654395258725014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B01",
+    "name": "Beacon 1",
+    "facilityType": "ble_beacon",
+    "beaconId": "B01",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26409376468563,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B02",
+    "name": "Beacon 2",
+    "facilityType": "ble_beacon",
+    "beaconId": "B02",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26418752937124,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B03",
+    "name": "Beacon 3",
+    "facilityType": "ble_beacon",
+    "beaconId": "B03",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26428129405687,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B04",
+    "name": "Beacon 4",
+    "facilityType": "ble_beacon",
+    "beaconId": "B04",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26446882342812,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B05",
+    "name": "Beacon 5",
+    "facilityType": "ble_beacon",
+    "beaconId": "B05",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26456258811375,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B06",
+    "name": "Beacon 6",
+    "facilityType": "ble_beacon",
+    "beaconId": "B06",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26465635279936,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B07",
+    "name": "Beacon 7",
+    "facilityType": "ble_beacon",
+    "beaconId": "B07",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26484388217061,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B08",
+    "name": "Beacon 8",
+    "facilityType": "ble_beacon",
+    "beaconId": "B08",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26503141154187,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B09",
+    "name": "Beacon 9",
+    "facilityType": "ble_beacon",
+    "beaconId": "B09",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26521894091312,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B10",
+    "name": "Beacon 10",
+    "facilityType": "ble_beacon",
+    "beaconId": "B10",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26531270559875,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B11",
+    "name": "Beacon 11",
+    "facilityType": "ble_beacon",
+    "beaconId": "B11",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26540647028436,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B12",
+    "name": "Beacon 12",
+    "facilityType": "ble_beacon",
+    "beaconId": "B12",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26559399965561,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B13",
+    "name": "Beacon 13",
+    "facilityType": "ble_beacon",
+    "beaconId": "B13",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26578152902687,
+     16.653883219013064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B14",
+    "name": "Beacon 14",
+    "facilityType": "ble_beacon",
+    "beaconId": "B14",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26448757636524,
+     16.653955084235793
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B15",
+    "name": "Beacon 15",
+    "facilityType": "ble_beacon",
+    "beaconId": "B15",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26533145853587,
+     16.653955084235793
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B16",
+    "name": "Beacon 16",
+    "facilityType": "ble_beacon",
+    "beaconId": "B16",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26404688234281,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B17",
+    "name": "Beacon 17",
+    "facilityType": "ble_beacon",
+    "beaconId": "B17",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26422503524549,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B18",
+    "name": "Beacon 18",
+    "facilityType": "ble_beacon",
+    "beaconId": "B18",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26441256461675,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B19",
+    "name": "Beacon 19",
+    "facilityType": "ble_beacon",
+    "beaconId": "B19",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26452508223949,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B20",
+    "name": "Beacon 20",
+    "facilityType": "ble_beacon",
+    "beaconId": "B20",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26475949395355,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B21",
+    "name": "Beacon 21",
+    "facilityType": "ble_beacon",
+    "beaconId": "B21",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B22",
+    "name": "Beacon 22",
+    "facilityType": "ble_beacon",
+    "beaconId": "B22",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26511579975893,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B23",
+    "name": "Beacon 23",
+    "facilityType": "ble_beacon",
+    "beaconId": "B23",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26531270559875,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B24",
+    "name": "Beacon 24",
+    "facilityType": "ble_beacon",
+    "beaconId": "B24",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26546272909574,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B25",
+    "name": "Beacon 25",
+    "facilityType": "ble_beacon",
+    "beaconId": "B25",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26565025846699,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B26",
+    "name": "Beacon 26",
+    "facilityType": "ble_beacon",
+    "beaconId": "B26",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26582841136967,
+     16.654062882069887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B27",
+    "name": "Beacon 27",
+    "facilityType": "ble_beacon",
+    "beaconId": "B27",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26414064702843,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B28",
+    "name": "Beacon 28",
+    "facilityType": "ble_beacon",
+    "beaconId": "B28",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26431879993112,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B29",
+    "name": "Beacon 29",
+    "facilityType": "ble_beacon",
+    "beaconId": "B29",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26441256461675,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B30",
+    "name": "Beacon 30",
+    "facilityType": "ble_beacon",
+    "beaconId": "B30",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26449695283381,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B31",
+    "name": "Beacon 31",
+    "facilityType": "ble_beacon",
+    "beaconId": "B31",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26467510573649,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B32",
+    "name": "Beacon 32",
+    "facilityType": "ble_beacon",
+    "beaconId": "B32",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26485325863918,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B33",
+    "name": "Beacon 33",
+    "facilityType": "ble_beacon",
+    "beaconId": "B33",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.2650220350733,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B34",
+    "name": "Beacon 34",
+    "facilityType": "ble_beacon",
+    "beaconId": "B34",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26520018797599,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B35",
+    "name": "Beacon 35",
+    "facilityType": "ble_beacon",
+    "beaconId": "B35",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26537834087867,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B36",
+    "name": "Beacon 36",
+    "facilityType": "ble_beacon",
+    "beaconId": "B36",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26546272909574,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B37",
+    "name": "Beacon 37",
+    "facilityType": "ble_beacon",
+    "beaconId": "B37",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26555649378136,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B38",
+    "name": "Beacon 38",
+    "facilityType": "ble_beacon",
+    "beaconId": "B38",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26573464668405,
+     16.65429644404376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B39",
+    "name": "Beacon 39",
+    "facilityType": "ble_beacon",
+    "beaconId": "B39",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26414064702843,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B40",
+    "name": "Beacon 40",
+    "facilityType": "ble_beacon",
+    "beaconId": "B40",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26431879993112,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B41",
+    "name": "Beacon 41",
+    "facilityType": "ble_beacon",
+    "beaconId": "B41",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26441256461675,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B42",
+    "name": "Beacon 42",
+    "facilityType": "ble_beacon",
+    "beaconId": "B42",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26449695283381,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B43",
+    "name": "Beacon 43",
+    "facilityType": "ble_beacon",
+    "beaconId": "B43",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26467510573649,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B44",
+    "name": "Beacon 44",
+    "facilityType": "ble_beacon",
+    "beaconId": "B44",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26485325863918,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B45",
+    "name": "Beacon 45",
+    "facilityType": "ble_beacon",
+    "beaconId": "B45",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.2650220350733,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B46",
+    "name": "Beacon 46",
+    "facilityType": "ble_beacon",
+    "beaconId": "B46",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26520018797599,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B47",
+    "name": "Beacon 47",
+    "facilityType": "ble_beacon",
+    "beaconId": "B47",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26537834087867,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B48",
+    "name": "Beacon 48",
+    "facilityType": "ble_beacon",
+    "beaconId": "B48",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26546272909574,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B49",
+    "name": "Beacon 49",
+    "facilityType": "ble_beacon",
+    "beaconId": "B49",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26555649378136,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B50",
+    "name": "Beacon 50",
+    "facilityType": "ble_beacon",
+    "beaconId": "B50",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26573464668405,
+     16.654538989170472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B51",
+    "name": "Beacon 51",
+    "facilityType": "ble_beacon",
+    "beaconId": "B51",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26428129405687,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B52",
+    "name": "Beacon 52",
+    "facilityType": "ble_beacon",
+    "beaconId": "B52",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26446882342812,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B53",
+    "name": "Beacon 53",
+    "facilityType": "ble_beacon",
+    "beaconId": "B53",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26465635279936,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B54",
+    "name": "Beacon 54",
+    "facilityType": "ble_beacon",
+    "beaconId": "B54",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26484388217061,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B55",
+    "name": "Beacon 55",
+    "facilityType": "ble_beacon",
+    "beaconId": "B55",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26493764685624,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B56",
+    "name": "Beacon 56",
+    "facilityType": "ble_beacon",
+    "beaconId": "B56",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26503141154187,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B57",
+    "name": "Beacon 57",
+    "facilityType": "ble_beacon",
+    "beaconId": "B57",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26521894091312,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B58",
+    "name": "Beacon 58",
+    "facilityType": "ble_beacon",
+    "beaconId": "B58",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26540647028436,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B59",
+    "name": "Beacon 59",
+    "facilityType": "ble_beacon",
+    "beaconId": "B59",
+    "level": 0,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26559399965561,
+     16.654772551144344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B60",
+    "name": "Beacon 60",
+    "facilityType": "ble_beacon",
+    "beaconId": "B60",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26447819989669,
+     16.654107797834094
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B61",
+    "name": "Beacon 61",
+    "facilityType": "ble_beacon",
+    "beaconId": "B61",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26447819989669,
+     16.654278477738078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B62",
+    "name": "Beacon 62",
+    "facilityType": "ble_beacon",
+    "beaconId": "B62",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26447819989669,
+     16.654404241877852
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B63",
+    "name": "Beacon 63",
+    "facilityType": "ble_beacon",
+    "beaconId": "B63",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26447819989669,
+     16.654521022864788
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B64",
+    "name": "Beacon 64",
+    "facilityType": "ble_beacon",
+    "beaconId": "B64",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26447819989669,
+     16.654646787004566
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B65",
+    "name": "Beacon 65",
+    "facilityType": "ble_beacon",
+    "beaconId": "B65",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26541584675293,
+     16.654107797834094
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B66",
+    "name": "Beacon 66",
+    "facilityType": "ble_beacon",
+    "beaconId": "B66",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26541584675293,
+     16.654278477738078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B67",
+    "name": "Beacon 67",
+    "facilityType": "ble_beacon",
+    "beaconId": "B67",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26541584675293,
+     16.654404241877852
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B68",
+    "name": "Beacon 68",
+    "facilityType": "ble_beacon",
+    "beaconId": "B68",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26541584675293,
+     16.654521022864788
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "facility",
+    "id": "B69",
+    "name": "Beacon 69",
+    "facilityType": "ble_beacon",
+    "beaconId": "B69",
+    "level": 1,
+    "txPower": -59,
+    "height": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.26541584675293,
+     16.654646787004566
+    ]
+   }
+  }
+ ]
+}

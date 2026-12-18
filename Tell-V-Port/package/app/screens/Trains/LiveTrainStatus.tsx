@@ -5,6 +5,7 @@ import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigation/RootStackParamList';
 import Header from '../../layout/Header';
 import { COLORS, FONTS } from '../../constants/theme';
+import { API_URL } from '../../config';
 
 interface StationData {
   stationCode: string;
@@ -88,7 +89,7 @@ const LiveTrainStatus = ({ navigation }: LiveTrainStatusScreenProps) => {
       const formattedDate = date.toISOString().split('T')[0];
       
       const response = await fetch(
-        `https://tell-v-port-production.up.railway.app/v1/app/train/train-live-status?train_number=${trainNumber}&date=${formattedDate}`
+        `${API_URL}/v1/app/train/train-live-status?train_number=${trainNumber}&date=${formattedDate}`
       );
       
       const data = await response.json();

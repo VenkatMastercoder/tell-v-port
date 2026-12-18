@@ -11,7 +11,9 @@
       "image": "./assets/splash.png",
       "resizeMode": "contain"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "buildNumber": "1.0.0",
       "bundleIdentifier": "com.sm.commerce",
@@ -20,6 +22,9 @@
         "backgroundColor": "#70747D",
         "image": "./assets/splash.png",
         "resizeMode": "cover"
+      },
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "Tell-V-Port uses Bluetooth beacons in the station to show where you are and guide you."
       }
     },
     "android": {
@@ -28,7 +33,14 @@
         "foregroundImage": "./assets/adaptive-icon.png"
       },
       "package": "com.sm.commerce",
-      "permissions": ["INTERNET"],
+      "permissions": [
+        "INTERNET",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "ACCESS_FINE_LOCATION"
+      ],
       "versionCode": 3,
       "config": {
         "cleartext": {
@@ -43,7 +55,18 @@
       "eas": {
         "projectId": "c094e421-19da-47cc-8403-81e90a1b717a"
       }
-    }
+    },
+    "scheme": "tellvport",
+    "plugins": [
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "neverForLocation": false,
+          "bluetoothAlwaysPermission": "Tell-V-Port uses Bluetooth beacons in the station to guide you."
+        }
+      ]
+    ]
   },
   "web": {
     "favicon": "./assets/favicon.png"
@@ -66,7 +89,9 @@
               }
             }
           },
-          "permissions": ["INTERNET"],
+          "permissions": [
+            "INTERNET"
+          ],
           "usesCleartextTraffic": true
         }
       }

@@ -1,0 +1,77 @@
+{
+ "runDate": "2026-12-18",
+ "machine": "Apple M4, 10 cores, Node v22.18.0",
+ "seeds": [
+  101,
+  102
+ ],
+ "perSeed": 10,
+ "rows": [
+  {
+   "mode": "decision",
+   "spacing": 15,
+   "beacons": 78,
+   "uncovered": 0,
+   "decisionPoints": 0,
+   "ours": 2.217083441240228,
+   "instr": 0.9213586388815947,
+   "level": 1,
+   "centroid": 3.0293438861378723
+  },
+  {
+   "mode": "decision",
+   "spacing": 20,
+   "beacons": 69,
+   "uncovered": 3,
+   "decisionPoints": 3,
+   "ours": 2.3334376658548637,
+   "instr": 0.9269578632775657,
+   "level": 1,
+   "centroid": 3.543644048365332
+  },
+  {
+   "mode": "decision",
+   "spacing": 30,
+   "beacons": 48,
+   "uncovered": 5,
+   "decisionPoints": 5,
+   "ours": 2.5516753886036105,
+   "instr": 0.9139790668644157,
+   "level": 1,
+   "centroid": 4.991474330375191
+  },
+  {
+   "mode": "grid",
+   "spacing": 15,
+   "beacons": 140,
+   "uncovered": 0,
+   "decisionPoints": 0,
+   "ours": 2.5671147499137827,
+   "instr": 0.9254538208727758,
+   "level": 0.9993589743589745,
+   "centroid": 4.03005498655949
+  },
+  {
+   "mode": "grid",
+   "spacing": 20,
+   "beacons": 78,
+   "uncovered": 15,
+   "decisionPoints": 15,
+   "ours": 2.645091264828565,
+   "instr": 0.8947150101357723,
+   "level": 0.9921768707482993,
+   "centroid": 4.460752899703013
+  },
+  {
+   "mode": "grid",
+   "spacing": 30,
+   "beacons": 41,
+   "uncovered": 22,
+   "decisionPoints": 22,
+   "ours": 3.8672482583244077,
+   "instr": 0.8998925899291544,
+   "level": 1,
+   "centroid": 7.732283753169527
+  }
+ ]
+}

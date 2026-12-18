@@ -6,6 +6,7 @@ import AmenityRouter from './AmenityRouter/AmenityRouter';
 import TrainRouter from './TrainRouter/TrainRouter';
 import VoiceAssistantRouter from './VoiceAssistantRouter/VoiceAssistantRouter';
 import KioskRouter from './KioskRouter/KioskRouter';
+import NavRouter from './NavRouter/NavRouter';
 
 const appRouter: Router = express.Router();
 
@@ -16,5 +17,6 @@ appRouter.use("/amenity", AmenityRouter);
 appRouter.use("/train", TrainRouter);
 appRouter.use("/voice-assistant", VoiceAssistantRouter);
 appRouter.use("/data", KioskRouter);
+appRouter.use("/nav", NavRouter);
 
 export default appRouter;

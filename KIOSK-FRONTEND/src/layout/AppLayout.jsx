@@ -3,29 +3,27 @@ import { Outlet } from "react-router-dom";
 import { useMapStore } from "../store/useAmenityStore";
 import Map from "../Component/Map/Map";
 import Header from "../Component/Header/Header";
+import { API_URL } from "../config";
+import demoStationRaw from "nav-engine/station?raw";
 
 const AppLayout = () => {
   const setMap = useMapStore((state) => state.setMapData);
 
   useEffect(() => {
-    const fetchAmenities = async () => {
+    const fetchMap = async () => {
       try {
-        const response = await fetch(
-          "https://tell-v-port-production.up.railway.app/v1/app/map?map_type=MAP2D"
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch amenities");
-        }
-
+        const response = await fetch(`${API_URL}/v1/app/map?map_type=MAP2D`);
+        if (!response.ok) throw new Error(`map request failed (${response.status})`);
         const data = await response.json();
-        setMap(data.data.map_full_json)
+        setMap(data.data.map_full_json, "server");
       } catch (error) {
-        console.error("Error fetching amenities:", error);
+        // Backend unreachable or no map saved yet: the kiosk still works with the bundled demo station.
+        console.warn("Using the bundled demo station map:", error.message);
+        setMap(JSON.parse(demoStationRaw), "demo");
       }
     };
 
-    fetchAmenities();
+    fetchMap();
   }, [setMap]);
 
   return (
